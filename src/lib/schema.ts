@@ -2,7 +2,7 @@
 import { resume } from '../data/resume';
 import { site } from '../data/site';
 import { projects, type Project } from '../data/projects';
-import { abs, pathOf } from './work';
+import { abs, fresh, pathOf } from './work';
 
 const home = `${site.url}/`;
 const person = {
@@ -39,7 +39,7 @@ export const projectSchema = (p: Project) => ({
   '@graph': [
     {
       '@type': 'CreativeWork', '@id': `${abs(pathOf(p))}#work`, name: p.name, headline: `${p.name}: ${p.kind}`, description: p.desc,
-      url: abs(pathOf(p)), image: abs(`/og/${p.slug}.png`), sameAs: p.url, genre: p.kind, keywords: p.stack.join(', '),
+      url: abs(pathOf(p)), image: abs(fresh(`/og/${p.slug}.png`)), sameAs: p.url, genre: p.kind, keywords: p.stack.join(', '),
       creator: { '@type': 'Person', '@id': person['@id'], name: site.name, url: home },
     },
     {
