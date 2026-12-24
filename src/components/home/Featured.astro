@@ -5,6 +5,7 @@ import Browser from '../Browser.astro';
 import Icon from '../Icon.astro';
 import LongShot from '../LongShot.astro';
 import Phone from '../Phone.astro';
+import Soon from '../Soon.astro';
 ---
 <section class="feats" id="work" aria-labelledby="work-h">
   <h2 id="work-h" class="big wrap rv">Selected work.</h2>
@@ -13,7 +14,7 @@ import Phone from '../Phone.astro';
       <div class="pin">
         <div class="sheet">
           <div class="copy">
-            <p class="kind">{p.name}</p>
+            <p class="kind">{p.name}{p.soon && <Fragment>{' '}<Soon /></Fragment>}</p>
             <h3>{p.feature!.line}</h3>
             <p class="cta"><a class="pill inv" href={p.url} target="_blank" rel="noopener">Visit site <Icon name="arrow" /></a><a class="more" href={pathOf(p)} aria-label={`About the ${p.name} project`}>About the project <Icon name="chevron" /></a></p>
           </div>

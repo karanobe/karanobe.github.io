@@ -11,6 +11,8 @@ export interface Project {
   code?: string;
   /** Puts the project in the full-screen showcase. */
   feature?: { bg: string; fg: string; line: string };
+  /** Not launched yet: shows a "Launching soon" label. Remove the line on launch day. */
+  soon?: boolean;
   /** The site that fills the screen in the opening animation. */
   hero?: boolean;
   /** CSS selector left out of the screenshots. */
@@ -31,6 +33,7 @@ export const groups = {
 // Every project on the site, in display order.
 export const projects: Project[] = [
   {
+    soon: true,
     slug: 'feteio', name: 'Fêteio', url: 'https://feteio.com', group: 'product', hide: 'section:has(.fill)',
     kind: 'Wedding planning software', stack: ['Astro', 'Tailwind CSS'],
     feature: { bg: '#efe8dc', fg: '#1f1a14', line: 'A whole wedding day on one link.' },
@@ -42,6 +45,7 @@ export const projects: Project[] = [
     points: ['Product interface built in the page, not pasted in as images', 'Separate paths for planners and for couples', 'Clear pricing with a free trial'],
   },
   {
+    soon: true,
     slug: 'told-beautifully', name: 'Told Beautifully', url: 'https://toldbeautifully-hdnb.vercel.app', group: 'store', hero: true,
     kind: 'Personalized art prints', stack: ['Next.js', 'React'],
     feature: { bg: '#dfe3dc', fg: '#1c211b', line: 'Art prints for the days that matter.' },
@@ -86,6 +90,7 @@ export const projects: Project[] = [
     points: ['Planning packages that are easy to compare', 'Questions couples ask, answered up front', 'Rebuilt from plain HTML to Astro'],
   },
   {
+    soon: true,
     slug: 'the-audacity-times', name: 'The Audacity Times', url: 'https://theaudacitytimes.vercel.app', group: 'store',
     kind: 'Newspaper print store', stack: ['Astro', 'JavaScript'],
     desc: 'The Audacity Times is an online store styled as a newspaper, selling personalized front-page prints. Designed and built with Astro by Karan Oberoi.',

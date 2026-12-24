@@ -204,3 +204,6 @@ html:not(.js) .wall{position:relative;inset:auto;height:62vw;max-height:80vh;ove
 html:not(.js) .count{position:static;padding-top:28px;background:none}
 /* the Liquid logo file is white */
 .ink{filter:brightness(0)}
+/* label for projects that have not launched */
+.soon{display:inline-block;margin-left:.35em;padding:.3em .75em;border-radius:99px;font-size:12px;line-height:1.2;font-weight:500;letter-spacing:0;white-space:nowrap;vertical-align:middle;color:inherit;background:color-mix(in srgb,currentColor 11%,transparent)}
+.lede .soon{font-size:14px}

@@ -5,6 +5,7 @@ import HomeShot from '../../components/HomeShot.astro';
 import Icon from '../../components/Icon.astro';
 import LongShot from '../../components/LongShot.astro';
 import Phone from '../../components/Phone.astro';
+import Soon from '../../components/Soon.astro';
 import { projects, type Project } from '../../data/projects';
 import { site } from '../../data/site';
 import { projectSchema } from '../../lib/schema';
@@ -22,7 +23,7 @@ const { long, extra = [], extraH } = shotsOf(p);
     <header class="wrap top">
       <p class="crumb"><a href="/#work">Work</a></p>
       <h1><span class="ln"><span>{p.name}</span></span></h1>
-      <p class="lede">{p.kind}</p>
+      <p class="lede">{p.kind}{p.soon && <Fragment>{' '}<Soon /></Fragment>}</p>
       <p class="cta"><a class="pill" href={p.url} target="_blank" rel="noopener">Visit {host(p.url)} <Icon name="arrow" /></a>{p.code && <a class="more" href={p.code}>View the code <Icon name="arrow" /></a>}</p>
     </header>
     <div class="lead wrap" data-scene="lead"><Browser url={p.url}><HomeShot project={p} sizes="(max-width:1240px) 92vw, 1180px" eager /></Browser></div>
