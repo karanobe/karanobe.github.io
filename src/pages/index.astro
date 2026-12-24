@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import About from '../components/home/About.astro';
+import Contact from '../components/home/Contact.astro';
+import Everything from '../components/home/Everything.astro';
+import Featured from '../components/home/Featured.astro';
+import Hero from '../components/home/Hero.astro';
+import Services from '../components/home/Services.astro';
+import Statement from '../components/home/Statement.astro';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+import { homeSchema } from '../lib/schema';
+import { homeSet, shot } from '../lib/work';
+const hero = projects.find((p) => p.hero)!;
+---
+<Base path="/" title={site.title} description={site.description} schema={homeSchema()} class="home">
+  <link slot="head" rel="preload" as="image" href={shot(hero, 'home-1600')} imagesrcset={homeSet(hero)} imagesizes="(max-width:700px) 92vw, 100vw">
+  <Hero />
+  <Statement />
+  <Featured />
+  <Everything />
+  <Services />
+  <About />
+  <Contact />
+</Base>

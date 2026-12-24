@@ -1,0 +1,15 @@
+---
+import type { Project } from '../data/projects';
+import { pathOf } from '../lib/work';
+import Soon from './Soon.astro';
+import HomeShot from './HomeShot.astro';
+interface Props { project: Project }
+const { project: p } = Astro.props;
+---
+<li data-g={p.group} style={`view-transition-name:c-${p.slug}`}>
+  <a href={pathOf(p)}>
+    <div class="pic"><HomeShot project={p} sizes="(max-width:700px) 92vw, (max-width:1100px) 46vw, 380px" decorative /></div>
+    <h3>{p.name}{p.soon && <Fragment>{' '}<Soon /></Fragment>}</h3>
+    <p>{p.kind}</p>
+  </a>
+</li>

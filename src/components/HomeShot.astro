@@ -1,0 +1,9 @@
+---
+// The first screen of a project's site.
+import type { Project } from '../data/projects';
+import { homeSet, shot, shotsOf } from '../lib/work';
+interface Props { project: Project; sizes: string; eager?: boolean; decorative?: boolean }
+const { project: p, sizes, eager = false, decorative = false } = Astro.props;
+const size = shotsOf(p).home;
+---
+{size && <img src={shot(p, 'home-800')} srcset={homeSet(p)} sizes={sizes} width={size.w} height={size.h} alt={decorative ? '' : `${p.name} website home page`} loading={eager ? undefined : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async">}

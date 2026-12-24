@@ -1,0 +1,8 @@
+---
+import type { Project } from '../data/projects';
+import { shot, shotsOf } from '../lib/work';
+interface Props { project: Project; alt?: string }
+const { project: p, alt = '' } = Astro.props;
+const size = shotsOf(p).mobile;
+---
+{size && <div class="phone"><img src={shot(p, 'mobile')} width={size.w} height={size.h} alt={alt} loading="lazy" decoding="async"></div>}

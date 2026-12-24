@@ -1,0 +1,64 @@
+---
+import '../styles/site.css';
+import font from '../fonts/inter.woff2?url';
+import { site } from '../data/site';
+import { abs } from '../lib/work';
+
+interface Props { path: string; title: string; description: string; image?: string; schema?: object; noindex?: boolean; class?: string }
+const { path, title, description, image = '/og/home.png', schema, noindex = false, class: cls = 'sub' } = Astro.props;
+const analytics = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.analytics}')`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    {noindex ? <meta name="robots" content="noindex"> : <Fragment>
+      <link rel="canonical" href={abs(path)}>
+      <meta name="robots" content="index, follow, max-image-preview:large">
+    </Fragment>}
+    <meta name="author" content={site.name}>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content={site.name}>
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={abs(path)}>
+    <meta property="og:image" content={abs(image)}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content={title}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin>
+    <slot name="head" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    {import.meta.env.PROD && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.analytics}`}></script>}
+    {import.meta.env.PROD && <script is:inline set:html={analytics}></script>}
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}></script>}
+  </head>
+  <body class={cls}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <nav aria-label="Main">
+        <a class="brand" href="/"><svg class="mark" viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="10"/><circle cx="23" cy="11" r="10"/></svg><span>{site.name}</span></a>
+        <div class="links"><a href="/#work">Work</a><a class="wide-only" href="/#services">Services</a><a class="wide-only" href="/#about">About</a><a href="/resume/" aria-current={path === '/resume/' ? 'page' : undefined}>Resume</a></div>
+        <a class="pill small" href="/#contact">Get in touch</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>© {new Date().getFullYear()} {site.name}. Made in {site.city}, California.</p>
+        <p class="social"><a href="/resume/">Resume</a><a href={site.github} rel="me">GitHub</a><a href={site.linkedin} rel="me">LinkedIn</a><a href={site.instagram} rel="me">Instagram</a><a href={`mailto:${site.email}`}>Email</a></p>
+      </div>
+    </footer>
+    <script>import '../scripts/site.js';</script>
+  </body>
+</html>

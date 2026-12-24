@@ -1,0 +1,13 @@
+---
+import { site } from '../../data/site';
+import Icon from '../Icon.astro';
+---
+<section class="about wrap" id="about" aria-labelledby="about-h">
+  <div class="face rv">{site.headshot ? <img src={site.headshot} alt={site.name} width="1200" height="1500" loading="lazy"> : <canvas data-mark aria-hidden="true"></canvas>}</div>
+  <div class="bio rv">
+    <h2 id="about-h" class="big">Hi, I’m Karan.</h2>
+    <p>I’m a frontend developer who loves making websites that are clean, engaging and easy to use. I’ve worked on everything from sales funnels to online stores, always with an eye on the design and on how it feels to use.</p>
+    <p>Away from my desk you’ll find me on a basketball, pickleball or tennis court. If it has a net, I’m in.</p>
+    <p class="cta"><a class="more" href={site.github}>GitHub <Icon name="arrow" /></a><a class="more" href={site.linkedin}>LinkedIn <Icon name="arrow" /></a></p>
+  </div>
+</section>

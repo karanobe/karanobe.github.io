@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
+import { site } from '../data/site';
+---
+<Base path="/404.html" title={`Page not found | ${site.name}`} description="This page doesn’t exist." noindex>
+  <Note title="This page doesn’t exist." text="It may have moved when the site was rebuilt." href="/" link="Go to the home page" />
+</Base>

@@ -1,0 +1,5 @@
+---
+import { host } from '../lib/work';
+interface Props { url: string }
+---
+<div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>{host(Astro.props.url)}</b></div><div class="screen"><slot /></div></div>

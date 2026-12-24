@@ -1,0 +1,42 @@
+---
+import { projects } from '../../data/projects';
+import { shot } from '../../lib/work';
+const demo = projects.find((p) => p.slug === 'sugarloom-cookies')!;
+const tools = [['astro', 'Astro'], ['react', 'React'], ['next', 'Next.js'], ['typeScript', 'TypeScript'], ['javaScript', 'JavaScript'], ['tailwindcss', 'Tailwind CSS'], ['shopify', 'Shopify'], ['liquid', 'Liquid'], ['nodejs', 'Node.js'], ['supabase', 'Supabase'], ['AWS', 'AWS'], ['vercel', 'Vercel'], ['git', 'Git']];
+---
+<section class="serv" id="services" aria-labelledby="serv-h">
+  <div class="wrap">
+    <h2 id="serv-h" class="big rv">From first sketch<br>to first customer.</h2>
+    <div class="bento">
+      <div class="cell wide rv" data-demo="resize">
+        <div class="tx"><h3>Fits every screen</h3><p>One layout that adapts from a phone to a desktop, designed for both from the start.</p></div>
+        <div class="fit" aria-hidden="true"><div class="fitbox"><img class="d" src={shot(demo, 'home-800')} alt="" loading="lazy" width="800" height="500"><img class="m" src={shot(demo, 'mobile')} alt="" loading="lazy" width="585" height="1266"></div></div>
+      </div>
+      <div class="cell dark rv">
+        <div class="tx"><h3>Motion with a reason</h3><p>Movement that shows where things come from and what to do next. It switches off for people who prefer less.</p></div>
+        <svg class="ease" viewBox="0 0 300 160" aria-hidden="true"><path class="ax" d="M20 140H280M20 140V20"/><path class="cv" pathLength="1" d="M20 140C60 20 110 20 280 20"/><circle r="7"/></svg>
+      </div>
+      <div class="cell rv">
+        <div class="tx"><h3>Stores that sell</h3><p>Shopify themes, headless storefronts and custom carts, down to the checkout button.</p></div>
+        <div class="buy"><button type="button" data-buy><span class="a">Add to bag</span><span class="b" aria-hidden="true">Added <svg viewBox="0 0 16 16"><path pathLength="1" d="m3 8.5 3.2 3.2L13 5"/></svg></span></button></div>
+      </div>
+      <div class="cell wide rv" data-demo="search">
+        <div class="tx"><h3>Found on Google</h3><p>Clean markup, structured data and quick pages, so search engines understand the site and people reach it.</p></div>
+        <div class="serp" aria-hidden="true">
+          <div class="q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg><span data-type="custom cookies near me"></span></div>
+          <div class="res"><small>sugarloom-cookies</small><b>Custom Buttercream Cookies | Sugarloom</b><p>Soft butter cookies with buttercream frosting, decorated to your theme and made fresh to order.</p></div>
+        </div>
+      </div>
+      <div class="cell full rv">
+        <div class="tx"><h3>Domain, email, launch</h3><p>I set up the domain and business email, put the site live and stay around afterward to keep it running.</p></div>
+        <div class="belt" aria-label="Tools I use">
+          {[false, true].map((copy) => (
+            <ul aria-hidden={copy ? 'true' : undefined}>
+              {tools.map(([file, label]) => <li><img src={`/svg/${file}.svg`} alt="" width="28" height="28" loading="lazy" class={file === 'liquid' ? 'ink' : undefined}><span>{label}</span></li>)}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
