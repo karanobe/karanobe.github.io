@@ -1,0 +1,8 @@
+---
+// Plain text, with the site addresses listed in the resume data turned into links.
+import { linked } from '../data/resume';
+interface Props { text: string }
+const names = Object.keys(linked).map((name) => name.replace(/\./g, '\\.')).join('|');
+const parts = Astro.props.text.split(new RegExp(`\\b(${names})\\b`));
+---
+{parts.map((part) => (linked[part] ? <a href={linked[part]}>{part}</a> : part))}

@@ -1,4 +1,5 @@
 // Structured data for search engines.
+import { resume } from '../data/resume';
 import { site } from '../data/site';
 import { projects, type Project } from '../data/projects';
 import { abs, pathOf } from './work';
@@ -13,6 +14,15 @@ const person = {
   ...(site.headshot ? { image: abs(site.headshot) } : {}),
 };
 const website = { '@type': 'WebSite', '@id': `${site.url}/#website`, url: home, name: site.name, inLanguage: 'en-US', publisher: { '@id': person['@id'] } };
+
+export const resumeSchema = () => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { ...person, alumniOf: resume.education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })) },
+    website,
+    { '@type': 'ProfilePage', '@id': `${site.url}/resume/#page`, url: abs('/resume/'), name: `Resume of ${site.name}`, dateModified: resume.updated, isPartOf: { '@id': website['@id'] }, mainEntity: { '@id': person['@id'] } },
+  ],
+});
 
 export const homeSchema = () => ({
   '@context': 'https://schema.org',

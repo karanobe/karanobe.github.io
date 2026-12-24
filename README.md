@@ -21,12 +21,16 @@ npm run check     # type check
 
 Save a portrait photo, about 1200 x 1500, as `public/headshot.jpg` and set `headshot: '/headshot.jpg'` in `src/data/site.ts`.
 
+## Update the resume
+
+Edit `src/data/resume.ts`, run `npm run build && npm run resume`, and commit the new PDF. The page and the PDF share that file.
+
 ## Add a project
 
 1. Add an entry to `src/data/projects.ts`.
 2. Run `npm run shoot -- <slug>` to take screenshots, then `npm run og` for the share images. Run `npm run shoot` alone to retake every site.
 3. Commit the entry and the new images.
 
-These two scripts need Playwright: `npm i --no-save playwright && npx playwright install chromium`.
+The screenshot, share image and resume scripts need Playwright: `npm i --no-save playwright && npx playwright install chromium`.
 
 If a client's domain lapses, change the project's `url` to its `vercel.app` address.

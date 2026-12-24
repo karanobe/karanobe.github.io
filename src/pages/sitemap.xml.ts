@@ -6,6 +6,6 @@ const entry = (path: string, image: string) => `<url><loc>${abs(path)}</loc><las
 
 export const GET = () => new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${[entry('/', '/og/home.png'), ...projects.map((p) => entry(pathOf(p), `/og/${p.slug}.png`))].join('\n')}
+${[entry('/', '/og/home.png'), entry('/resume/', '/og/home.png'), ...projects.map((p) => entry(pathOf(p), `/og/${p.slug}.png`))].join('\n')}
 </urlset>
 `, { headers: { 'Content-Type': 'application/xml' } });

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import LinkedText from '../components/LinkedText.astro';
+import { resume as r } from '../data/resume';
+import { site } from '../data/site';
+import { resumeSchema } from '../lib/schema';
+const plain = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+const description = `Resume of ${site.name}, growth engineering lead and senior frontend engineer in Orange County, CA. Shopify, Astro, React and AWS. Download the PDF.`;
+---
+<Base path="/resume/" title={`Resume | ${site.name}, Senior Frontend Engineer`} description={description} schema={resumeSchema()}>
+  <article class="cv wrap">
+    <header class="cv-top">
+      <h1>{site.name}</h1>
+      <p class="lede">{r.headline}<span class="cv-focus">{r.focus}</span></p>
+      <p class="cv-contact">
+        <span>{r.location}</span>
+        {r.phone && <a href={`tel:${r.phone.replace(/[^+\d]/g, '')}`}>{r.phone}</a>}
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.linkedin}>{plain(site.linkedin)}</a>
+        <a class="cv-site" href={site.url}>{plain(site.url)}</a>
+      </p>
+      <p class="cta"><a class="pill" href={r.pdf} download>Download PDF <svg class="arr down" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v6.2M3.3 5.2 6 7.9l2.7-2.7M2 10.5h8"/></svg></a></p>
+    </header>
+
+    <section class="cv-row"><h2>Summary</h2><p class="cv-sum">{r.summary}</p></section>
+
+    <section class="cv-row"><h2>Experience</h2>
+      <div>
+        {r.experience.map((job) => (
+          <div class="job">
+            <h3>{job.title}</h3>
+            <p class="job-meta"><span>{job.company}</span> <span>{job.dates}</span></p>
+            <ul>{job.points.map((point) => <li><LinkedText text={point} /></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="cv-row"><h2>Skills</h2>
+      <dl>{r.skills.map((group) => <div><dt>{group.name}</dt><dd>{group.items}</dd></div>)}</dl>
+    </section>
+
+    <section class="cv-row"><h2>Education</h2>
+      <div>{r.education.map((e) => <div class="job"><h3>{e.school}</h3><p class="job-meta"><span>{e.detail}</span> <span>{e.dates}</span></p></div>)}</div>
+    </section>
+  </article>
+</Base>

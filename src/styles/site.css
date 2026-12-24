@@ -33,8 +33,9 @@ a:hover .arr{transform:translate(2px,0)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;margin-right:auto;white-space:nowrap;min-height:44px}
 .mark{width:26px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
 .mark circle{transition:transform .6s var(--out)}.brand:hover .mark circle:first-child{transform:translateX(6px)}.brand:hover .mark circle:last-child{transform:translateX(-6px)}
-.links{display:flex;gap:28px}.links a{text-decoration:none;color:var(--soft);padding:12px 0;transition:color .2s}.links a:hover{color:var(--ink)}
-@media(max-width:620px){.links{gap:16px}.links a:not(:first-child){display:none}}
+.links{display:flex;gap:28px}.links a{text-decoration:none;color:var(--soft);padding:12px 0;transition:color .2s}.links a:hover,.links [aria-current]{color:var(--ink)}
+@media(max-width:620px){.nav nav,.links{gap:18px}.links .wide-only{display:none}}
+@media(max-width:430px){.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 /* hero: type, then one site zooms out into the whole wall */
 .hero{height:320svh;margin-top:-52px}
@@ -155,7 +156,7 @@ input,textarea{width:100%;padding:15px 17px;border:1px solid #48484d;border-radi
 input:focus,textarea:focus{outline:0;border-color:#fff}form .pill[disabled]{opacity:.55;pointer-events:none}.err{color:#ffb4ab}
 @media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
 .foot{padding:26px 0;font-size:13px;color:var(--soft)}.foot .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:center}
-.social{display:flex;gap:22px}.social a{text-decoration:none;padding:12px 0}.social a:hover{color:var(--ink);text-decoration:underline}
+.social{display:flex;flex-wrap:wrap;gap:0 22px}.social a{text-decoration:none;padding:12px 0}.social a:hover{color:var(--ink);text-decoration:underline}
 .home .foot{background:var(--night);color:#a1a1a6;border-top:1px solid #29292c}.home .social a:hover{color:#fff}
 
 /* project pages */
@@ -207,3 +208,35 @@ html:not(.js) .count{position:static;padding-top:28px;background:none}
 /* label for projects that have not launched */
 .soon{display:inline-block;margin-left:.35em;padding:.3em .75em;border-radius:99px;font-size:12px;line-height:1.2;font-weight:500;letter-spacing:0;white-space:nowrap;vertical-align:middle;color:inherit;background:color-mix(in srgb,currentColor 11%,transparent)}
 .lede .soon{font-size:14px}
+
+/* resume */
+.cv{padding-block:clamp(70px,12vh,130px) clamp(90px,14vh,160px)}
+.cv-top{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-bottom:clamp(48px,7vw,88px)}
+.cv-top h1{font-size:clamp(46px,8vw,104px);letter-spacing:-.045em;line-height:1}
+.cv-focus{display:block}
+.cv-contact{display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--soft);font-size:16px}.cv-contact a{padding:6px 0;text-underline-offset:.2em}.cv-contact span{padding:6px 0}.cv-site{display:none}
+.cv .down{width:.85em;height:.85em}.cv .pill:hover .down{transform:translateY(2px)}
+.cv-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:18px clamp(24px,4vw,64px);padding-block:clamp(36px,5vw,60px);border-top:1px solid var(--line)}
+.cv-row>h2{font-size:clamp(24px,2.3vw,31px);letter-spacing:-.025em;align-self:start;position:sticky;top:84px}
+.cv-sum{font-size:clamp(19px,1.7vw,23px);line-height:1.5;letter-spacing:-.012em;max-width:38em}
+.job+.job{margin-top:clamp(40px,4.5vw,60px)}.job h3{font-size:clamp(20px,1.8vw,24px);letter-spacing:-.02em}
+.job-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin-top:6px;color:var(--soft)}
+.job ul{margin-top:18px;padding-left:1.15em;list-style:disc;max-width:44em}.job li{padding-left:.25em}.job li+li{margin-top:10px}.job li::marker{color:var(--soft)}
+.job a{text-underline-offset:.2em}
+.cv dl{margin:0;display:grid;gap:22px}.cv dl div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:4px 24px}.cv dt{font-weight:600}.cv dd{margin:0;color:var(--soft)}
+@media(max-width:800px){.cv-row,.cv dl div{grid-template-columns:minmax(0,1fr)}.cv-row>h2{position:static}}
+
+/* the downloadable PDF is this page, printed: scripts/resume.mjs */
+@page{size:Letter;margin:.55in .65in}
+@media print{
+  .nav,.foot,.skip,.cv .cta{display:none!important}
+  body{font-size:9.6pt;line-height:1.42;color:#1d1d1f;background:#fff}
+  .cv{width:100%;padding:0}.cv-top{gap:3pt;padding-bottom:9pt}.cv-top h1{font-size:25pt;letter-spacing:-.035em}
+  .cv .lede{font-size:11.5pt;line-height:1.35;color:#1d1d1f}.cv-focus{color:#55555a}
+  .cv-contact{font-size:9pt;gap:0 14pt;color:#55555a}.cv-contact a,.cv-contact span{padding:0}.cv a{color:inherit;text-decoration:none}.cv-site{display:inline}
+  .cv-row{display:block;padding-block:8pt;border-color:#c7c7cc}.cv-row>h2{position:static;font-size:11.5pt;letter-spacing:-.01em;margin-bottom:5pt;break-after:avoid}
+  .cv-sum{font-size:inherit;line-height:inherit;letter-spacing:0;max-width:none}
+  .job+.job{margin-top:9pt}.job h3{font-size:10.4pt;letter-spacing:-.005em;break-after:avoid}.job-meta{margin-top:0;color:#55555a;break-after:avoid}
+  .job ul{margin-top:3pt;max-width:none}.job li{break-inside:avoid}.job li+li{margin-top:2pt}
+  .cv dl{gap:3pt}.cv dl div{display:block;break-inside:avoid}.cv dt,.cv dd{display:inline;color:inherit}.cv dt::after{content:": "}
+}
