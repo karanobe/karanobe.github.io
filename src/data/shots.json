@@ -97,7 +97,7 @@
    "h": 1266
   }
  },
- "cookies-by-jess": {
+ "sugarloom-cookies": {
   "home": {
    "w": 1600,
    "h": 1000
@@ -123,7 +123,12 @@
   "mobile": {
    "w": 585,
    "h": 1266
-  }
+  },
+  "extra": [
+   1,
+   2
+  ],
+  "extraH": 1000
  },
  "told-beautifully": {
   "home": {
@@ -146,7 +151,7 @@
   },
   "long": {
    "w": 1400,
-   "h": 4248
+   "h": 3849
   },
   "mobile": {
    "w": 585,

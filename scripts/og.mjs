@@ -27,7 +27,7 @@ const save = async (name, html) => {
 for (const p of projects) {
   await save(p.slug, `<body style="background:${p.feature?.bg || '#f5f5f7'};color:${p.feature?.fg || '#1d1d1f'}"><div style="padding:52px 64px 0;display:flex;justify-content:space-between;align-items:end"><h1 style="font-size:${p.name.length > 18 ? 56 : 72}px">${esc(p.name)}</h1><p style="font-size:24px;letter-spacing:-.01em;opacity:.7">${site.name}</p></div><img src="${await shot(p)}" style="width:1072px;margin:40px 64px 0;border-radius:18px;box-shadow:0 20px 70px rgb(0 0 0/.3)">`);
 }
-const pick = ['tania-madahar', 'cookies-by-jess', 'sprig-and-ivy', 'built-by-nate', 'told-beautifully', 'jillaw'].map((s) => projects.find((p) => p.slug === s));
+const pick = ['tania-madahar', 'sugarloom-cookies', 'sprig-and-ivy', 'built-by-nate', 'told-beautifully', 'jillaw'].map((s) => projects.find((p) => p.slug === s));
 const tiles = await Promise.all(pick.map(shot));
 await save('home', `<h1 style="font-size:132px;letter-spacing:-.055em;text-align:center;padding-top:70px">${site.name}</h1><p style="font-size:32px;letter-spacing:-.02em;color:#6e6e73;text-align:center;margin-top:18px">${site.role} in Orange County, California</p><div style="display:grid;grid-template-columns:repeat(3,440px);gap:18px;justify-content:center;margin-top:54px">${tiles.map((s) => `<img src="${s}" style="width:440px;height:275px;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 0 0 1px rgb(0 0 0/.08)">`).join('')}</div>`);
 await browser.close();

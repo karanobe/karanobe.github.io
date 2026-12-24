@@ -17,6 +17,8 @@ export interface Project {
   hero?: boolean;
   /** CSS selector left out of the screenshots. */
   hide?: string;
+  /** More screens, shown side by side under the tour: a page, and the element to center on. */
+  screens?: { url: string; around: string; alt: string }[];
   /** Search description, under 160 characters. */
   desc: string;
   /** Paragraphs on the project page. */
@@ -34,13 +36,18 @@ export const groups = {
 export const projects: Project[] = [
   {
     soon: true,
-    slug: 'feteio', name: 'Fêteio', url: 'https://feteio.com', group: 'product', hide: 'section:has(.fill)',
+    slug: 'feteio', name: 'Fêteio', url: 'https://feteio.com', group: 'product', hide: '.photo .brief',
+    screens: [
+      { url: 'https://feteio.com/features/contracts', around: '.shot', alt: 'Fêteio contract screen on a laptop, with the couple signing on a phone' },
+      { url: 'https://feteio.com/features/invoices', around: '.shot', alt: 'Fêteio invoice screen with line items and payment status' },
+    ],
     kind: 'Wedding planning software', stack: ['Astro', 'Tailwind CSS'],
     feature: { bg: '#efe8dc', fg: '#1f1a14', line: 'A whole wedding day on one link.' },
-    desc: 'Marketing site for Fêteio, planning software that puts a wedding’s timeline, vendors and checklist on one shared link. Built by Karan Oberoi.',
+    desc: 'Marketing site for Fêteio, planning software that puts a wedding’s timeline, vendors and contracts on one shared link. Built by Karan Oberoi.',
     body: [
       'Fêteio gives wedding and event planners one place to run the day: the timeline, vendors, shot list and checklist, on a single link the couple, vendors and team can all open.',
       'The marketing site explains the product by showing it. Live-looking run sheets, vendor check-ins and phone screens carry the page, so a planner understands what they would get before reading a feature list.',
+      'The business side gets the same treatment. Contracts that both partners sign on their phones and invoices that track to paid each have their own page.',
     ],
     points: ['Product interface built in the page, not pasted in as images', 'Separate paths for planners and for couples', 'Clear pricing with a free trial'],
   },
@@ -57,13 +64,13 @@ export const projects: Project[] = [
     points: ['Live print editor with an exact proof before checkout', 'Date details worked out automatically', 'Six print designs from one shared layout system'],
   },
   {
-    slug: 'cookies-by-jess', name: 'Cookies By Jess', url: 'https://cookies-by-jess.vercel.app', group: 'business',
-    kind: 'Custom bakery', stack: ['HTML', 'CSS', 'JavaScript'],
+    slug: 'sugarloom-cookies', name: 'Sugarloom Cookies', url: 'https://sugarloom-cookies.vercel.app', group: 'business',
+    kind: 'Bakery demo site', stack: ['HTML', 'CSS', 'JavaScript'],
     feature: { bg: '#c3edce', fg: '#12301d', line: 'A bakery site you can almost taste.' },
-    desc: 'Website for Cookies By Jess, a custom buttercream cookie bakery in Orange, CA, with an interactive occasion picker. Designed and built by Karan Oberoi.',
+    desc: 'Sugarloom Cookies is a demo website for a made-up custom cookie bakery, with an interactive occasion picker. Designed and built by Karan Oberoi.',
     body: [
-      'Jess bakes soft butter cookies from her grandmother’s recipe and decorates them to match your party. The site had to feel as warm as the product and get people to call or text.',
-      'Visitors pick an occasion, from baby showers to business logos, and watch the cookies change color to match. The phone number stays within reach the whole way down, because that is how Jess takes orders.',
+      'Sugarloom Cookies is a made-up bakery, built to show what a small food business could have. The site had to feel as warm as the product and get people to call or text.',
+      'Visitors pick an occasion, from baby showers to business logos, and watch the cookies change color to match. The phone number stays within reach the whole way down, because that is how a small bakery takes orders.',
     ],
     points: ['Occasion picker that recolors the illustration', 'Call, text or send an order request from any section', 'Menu, hours and local search details in one page'],
   },
@@ -95,7 +102,7 @@ export const projects: Project[] = [
     kind: 'Newspaper print store', stack: ['Astro', 'JavaScript'],
     desc: 'The Audacity Times is an online store styled as a newspaper, selling personalized front-page prints. Designed and built with Astro by Karan Oberoi.',
     body: [
-      'An online store that commits to the bit. The Audacity Times sells personalized newspaper prints, so the whole shop is a newspaper, from the masthead and dateline to classifieds and letters to the editor.',
+      'An online store that commits to the bit. The Audacity Times sells personalized newspaper prints, so the whole shop is a newspaper, from the masthead and dateline to classifieds and a note from the editor.',
       'Shoppers choose a headline, add a photo and a date, and see the finished front page before they buy.',
     ],
     points: ['Live preview of the personalized front page', 'Custom cart and checkout flow', 'Prints made to order and shipped by a print partner'],

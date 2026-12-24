@@ -17,10 +17,10 @@ const only = process.argv.slice(2);
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
 const browser = await chromium.launch({ proxy });
 
-async function open(p, opts) {
+async function open(p, opts, url = p.url) {
   const ctx = await browser.newContext({ ...opts, reducedMotion: 'no-preference' });
   const page = await ctx.newPage();
-  const res = await page.goto(p.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
   if (!res.ok()) throw new Error(`HTTP ${res.status()}`);
   if (new URL(page.url()).hostname.endsWith('vercel.com')) throw new Error('behind Vercel login');
   await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
@@ -58,7 +58,17 @@ async function capture(p) {
     const m = await open(p, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
     await sharp(await m.page.screenshot()).resize(585).webp({ quality: 80 }).toFile(join(dir, 'mobile.webp'));
     await m.ctx.close();
-    shots[p.slug] = { ...shots[p.slug], home: { w: 1600, h: 1000 }, long: { w: 1400, h: Math.round((h * 1400) / 1440) }, mobile: { w: 585, h: 1266 } };
+    const extra = {};
+    for (const [i, screen] of (p.screens ?? []).entries()) {
+      const s = await open(p, { viewport: { width: 1440, height: 1400 }, deviceScaleFactor: 2 }, screen.url);
+      await s.page.addStyleTag({ content: 'h1{visibility:hidden}' });
+      const box = await s.page.locator(screen.around).first().boundingBox();
+      const clip = { x: 120, y: Math.max(0, Math.round(box.y + box.height / 2 - 375)), width: 1200, height: 750 };
+      await sharp(await s.page.screenshot({ clip })).resize(1600).webp({ quality: 80 }).toFile(join(dir, `extra-${i + 1}.webp`));
+      await s.ctx.close();
+      Object.assign(extra, { extra: [...(extra.extra ?? []), i + 1], extraH: 1000 });
+    }
+    shots[p.slug] = { ...shots[p.slug], home: { w: 1600, h: 1000 }, long: { w: 1400, h: Math.round((h * 1400) / 1440) }, mobile: { w: 585, h: 1266 }, ...extra };
     console.log('ok  ', p.slug);
   } catch (e) {
     console.log('FAIL', p.slug, p.url, String(e.message).split('\n')[0]);

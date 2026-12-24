@@ -6,7 +6,7 @@ import Icon from '../Icon.astro';
 
 // The center tile first, then the ring around it. `spots` are grid steps from the center.
 const spots = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1], [-2, 0], [2, 0], [-2, -1], [2, -1], [-2, 1], [2, 1]];
-const ring = ['feteio', 'cookies-by-jess', 'sprig-and-ivy', 'built-by-nate', 'tania-madahar', 'the-audacity-times', 'jillaw', 'prathaa-design-studio', 'train-with-dan', 'apex-prints', 'astro-shopify', 'fresh-eats', 'karanobephotography', 'kosskollective'];
+const ring = ['feteio', 'sugarloom-cookies', 'sprig-and-ivy', 'built-by-nate', 'tania-madahar', 'the-audacity-times', 'jillaw', 'prathaa-design-studio', 'train-with-dan', 'apex-prints', 'astro-shopify', 'fresh-eats', 'karanobephotography', 'kosskollective'];
 const wall = [projects.find((p) => p.hero)!, ...ring.map((slug) => projects.find((p) => p.slug === slug)!)];
 ---
 <section class="hero" data-scene="wall">

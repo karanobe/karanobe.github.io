@@ -46,7 +46,7 @@ const { long, extra = [], extraH } = shotsOf(p);
     )}
     {extra.length > 0 && (
       <div class="wrap extra">
-        {extra.map((n, i) => <div class="rv"><img src={shot(p, `extra-${n}`)} width="1600" height={extraH} alt={`${p.name} website, screen ${i + 1}`} loading="lazy" decoding="async"></div>)}
+        {extra.map((n, i) => <div class="rv"><img src={shot(p, `extra-${n}`)} width="1600" height={extraH} alt={p.screens?.[i]?.alt ?? `${p.name} website, screen ${i + 1}`} loading="lazy" decoding="async"></div>)}
       </div>
     )}
   </article>
