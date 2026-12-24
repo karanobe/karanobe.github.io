@@ -5,7 +5,7 @@
   "redirects": [
     { "source": "/sitemap-index.xml", "destination": "/sitemap.xml", "permanent": true },
     { "source": "/sitemap-0.xml", "destination": "/sitemap.xml", "permanent": true },
-    { "source": "/projects/(sun-coast-sciences|del-mar-laboratories|radiant-me)/", "destination": "/", "permanent": true }
+    { "source": "/projects/(sun-coast-sciences|del-mar-laboratories|radiant-me|tania-madahar)/", "destination": "/", "permanent": true }
   ],
   "headers": [
     {
