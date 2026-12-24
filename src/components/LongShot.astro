@@ -1,0 +1,12 @@
+---
+// The whole page as one tall image, scrolled by the page's motion. Falls back to the first screen.
+import type { Project } from '../data/projects';
+import { shot, shotsOf } from '../lib/work';
+import HomeShot from './HomeShot.astro';
+interface Props { project: Project; alt: string }
+const { project: p, alt } = Astro.props;
+const size = shotsOf(p).long;
+---
+{size
+  ? <img class="long" src={shot(p, 'long')} width={size.w} height={size.h} alt={alt} loading="lazy" decoding="async">
+  : <HomeShot project={p} sizes="(max-width:900px) 100vw, 1100px" />}

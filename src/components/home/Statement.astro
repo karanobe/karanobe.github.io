@@ -1,0 +1,6 @@
+---
+const text = 'I like websites that load before you notice, move the way you expect, and make the next step obvious. I’ve built them for bakers, trainers, lawyers, wedding planners and a few ideas of my own.';
+---
+<section class="say wrap" data-scene="read">
+  <p>{text.split(' ').map((word) => <Fragment><span>{word}</span>{' '}</Fragment>)}</p>
+</section>

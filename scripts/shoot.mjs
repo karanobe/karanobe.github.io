@@ -1,4 +1,4 @@
-// Captures every project's live site into assets/work/<slug>/.
+// Captures every project's live site into public/work/<slug>/.
 //   npm run shoot               all projects
 //   npm run shoot -- feteio     only the ones named
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -7,11 +7,11 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { projects } from '../src/projects.mjs';
+import { projects } from '../src/data/projects.ts';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const file = join(root, 'assets/work/shots.json');
+const file = join(root, 'src/data/shots.json');
 const shots = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : {};
 const only = process.argv.slice(2);
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
@@ -39,7 +39,7 @@ async function walk(page) {
 }
 
 async function capture(p) {
-  const dir = join(root, 'assets/work', p.slug);
+  const dir = join(root, 'public/work', p.slug);
   try {
     await mkdir(dir, { recursive: true });
     const d = await open(p, { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });

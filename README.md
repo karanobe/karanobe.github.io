@@ -1,32 +1,32 @@
 # karanobe.com
 
-Static site served by GitHub Pages from the root of `master`. The HTML in the root, `projects/`, `thank-you/` and `assets/` is generated, so edit `src/` and rebuild.
+Karan Oberoi's portfolio, built with [Astro](https://astro.build) and deployed on Vercel. Every push builds a preview; `master` is production.
+
+```sh
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # writes dist/
+npm run check     # type check
+```
 
 | Path | What it holds |
 | --- | --- |
-| `src/projects.mjs` | Every project: name, link, copy, tools |
-| `src/site.mjs` | Name, email, social links, headshot, form and analytics keys |
-| `src/templates.mjs`, `src/site.css`, `src/site.js` | Pages, styles, motion |
-
-## Commands
-
-```sh
-npm install          # once
-npm run build        # regenerate the site
-npm run shoot        # retake screenshots of every live site
-npm run shoot feteio # or just one
-npm run og           # redraw the share images
-npm run serve        # preview at http://localhost:4321
-```
-
-`shoot` and `og` need Playwright with Chromium installed.
+| `src/data/projects.ts` | Every project: name, link, copy, tools |
+| `src/data/site.ts` | Name, email, social links, headshot, form and analytics keys |
+| `src/pages`, `src/layouts`, `src/components` | Pages and their sections |
+| `src/styles/site.css`, `src/scripts/site.js` | Styles and motion |
+| `public/work`, `public/og` | Project screenshots and share images |
 
 ## Add a headshot
 
-1. Save a portrait photo, about 1200 x 1500, as `assets/headshot.jpg`.
-2. In `src/site.mjs`, set `headshot: '/assets/headshot.jpg'`.
-3. Run `npm run build` and commit.
+Save a portrait photo, about 1200 x 1500, as `public/headshot.jpg` and set `headshot: '/headshot.jpg'` in `src/data/site.ts`.
 
 ## Add a project
 
-Add an entry to `src/projects.mjs`, then run `npm run shoot <slug>`, `npm run og` and `npm run build`.
+1. Add an entry to `src/data/projects.ts`.
+2. Run `npm run shoot -- <slug>` to take screenshots, then `npm run og` for the share images. Run `npm run shoot` alone to retake every site.
+3. Commit the entry and the new images.
+
+These two scripts need Playwright: `npm i --no-save playwright && npx playwright install chromium`.
+
+If a client's domain lapses, change the project's `url` to its `vercel.app` address.

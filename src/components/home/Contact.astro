@@ -1,0 +1,22 @@
+---
+import { site } from '../../data/site';
+const mail = `mailto:${site.email}`;
+---
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="rv">
+      <h2 id="contact-h" class="big">Have something<br>in mind?</h2>
+      <p class="lede">Tell me what you’re making and when you need it. Or email <a href={mail}>{site.email}</a>.</p>
+    </div>
+    <form class="rv" action={site.form.action} method="POST" data-botpoison-public-key={site.form.botpoison}>
+      <input type="hidden" name="_redirect" value={`${site.url}/thank-you/`}>
+      <div class="two">
+        <label for="name">Name<input id="name" name="name" autocomplete="name" required></label>
+        <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label for="message">Message<textarea id="message" name="message" rows="5" required></textarea></label>
+      <button class="pill inv" type="submit">Send message</button>
+      <p class="err" role="alert" hidden>That didn’t go through. Try again, or email me at <a href={mail}>{site.email}</a>.</p>
+    </form>
+  </div>
+</section>

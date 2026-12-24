@@ -1,0 +1,31 @@
+---
+import { projects } from '../../data/projects';
+import { site } from '../../data/site';
+import HomeShot from '../HomeShot.astro';
+import Icon from '../Icon.astro';
+
+// The center tile first, then the ring around it. `spots` are grid steps from the center.
+const spots = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1], [-2, 0], [2, 0], [-2, -1], [2, -1], [-2, 1], [2, 1]];
+const ring = ['feteio', 'cookies-by-jess', 'sprig-and-ivy', 'built-by-nate', 'radiant-me', 'the-audacity-times', 'jillaw', 'prathaa-design-studio', 'train-with-dan', 'sun-coast-sciences', 'astro-shopify', 'fresh-eats', 'karanobephotography', 'del-mar-laboratories'];
+const wall = [projects.find((p) => p.hero)!, ...ring.map((slug) => projects.find((p) => p.slug === slug)!)];
+---
+<section class="hero" data-scene="wall">
+  <div class="stage">
+    <div class="intro">
+      <h1><span class="ln"><span>{site.name}</span></span></h1>
+      <p class="lede">Frontend developer in Orange County, California. I design and build fast websites and online stores.</p>
+      <p class="cta"><a class="pill" href="#work">See the work</a><a class="more" href="#contact">Start a project <Icon name="chevron" /></a></p>
+    </div>
+    <div class="wall" aria-hidden="true">
+      {wall.map((p, i) => {
+        const [x, y] = spots[i];
+        return (
+          <div class:list={['tile', { c: i === 0 }]} style={`--x:${x};--y:${y}`} data-x={x} data-y={y}>
+            <HomeShot project={p} sizes={i ? '(max-width:700px) 60vw, 30vw' : '(max-width:700px) 92vw, 100vw'} eager={i === 0} decorative />
+          </div>
+        );
+      })}
+    </div>
+    <p class="count"><strong>{projects.length} projects.</strong> And counting.</p>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+---
+interface Props { title: string; text: string; href: string; link: string }
+const { title, text, href, link } = Astro.props;
+---
+<section class="note wrap">
+  <canvas data-mark aria-hidden="true"></canvas>
+  <h1>{title}</h1>
+  <p class="lede">{text}</p>
+  <p class="cta"><a class="pill" href={href}>{link}</a></p>
+</section>

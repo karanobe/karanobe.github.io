@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Browser from '../../components/Browser.astro';
+import HomeShot from '../../components/HomeShot.astro';
+import Icon from '../../components/Icon.astro';
+import LongShot from '../../components/LongShot.astro';
+import Phone from '../../components/Phone.astro';
+import { projects, type Project } from '../../data/projects';
+import { site } from '../../data/site';
+import { projectSchema } from '../../lib/schema';
+import { host, pathOf, shot, shotsOf } from '../../lib/work';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: projects[(i + 1) % projects.length] } }));
+}
+interface Props { project: Project; next: Project }
+const { project: p, next } = Astro.props;
+const { long, extra = [], extraH } = shotsOf(p);
+---
+<Base path={pathOf(p)} title={`${p.name}: ${p.kind} | ${site.name}`} description={p.desc} image={`/og/${p.slug}.png`} schema={projectSchema(p)}>
+  <article class="proj">
+    <header class="wrap top">
+      <p class="crumb"><a href="/#work">Work</a></p>
+      <h1><span class="ln"><span>{p.name}</span></span></h1>
+      <p class="lede">{p.kind}</p>
+      <p class="cta"><a class="pill" href={p.url} target="_blank" rel="noopener">Visit {host(p.url)} <Icon name="arrow" /></a>{p.code && <a class="more" href={p.code}>View the code <Icon name="arrow" /></a>}</p>
+    </header>
+    <div class="lead wrap" data-scene="lead"><Browser url={p.url}><HomeShot project={p} sizes="(max-width:1240px) 92vw, 1180px" eager /></Browser></div>
+    <div class="wrap story">
+      <div class="rv">{p.body.map((text) => <p>{text}</p>)}</div>
+      <aside class="rv">
+        <h2>What I built</h2>
+        <ul>{p.points.map((text) => <li>{text}</li>)}</ul>
+        <h2>Made with</h2>
+        <p>{p.stack.join(', ')}</p>
+      </aside>
+    </div>
+    {long && (
+      <div class="tour wrap" data-scene="tour">
+        <div class="tourpin">
+          <Browser url={p.url}><LongShot project={p} alt={`Scrolling through the ${p.name} website`} /></Browser>
+          <Phone project={p} alt={`${p.name} website on a phone`} />
+        </div>
+      </div>
+    )}
+    {extra.length > 0 && (
+      <div class="wrap extra">
+        {extra.map((n, i) => <div class="rv"><img src={shot(p, `extra-${n}`)} width="1600" height={extraH} alt={`${p.name} website, screen ${i + 1}`} loading="lazy" decoding="async"></div>)}
+      </div>
+    )}
+  </article>
+  <a class="next" href={pathOf(next)}>
+    <div class="wrap"><p>Next project</p><h2 class="big">{next.name} <Icon name="chevron" /></h2></div>
+    <div class="peek" aria-hidden="true"><HomeShot project={next} sizes="(max-width:900px) 90vw, 900px" decorative /></div>
+  </a>
+</Base>
