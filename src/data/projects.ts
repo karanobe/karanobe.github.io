@@ -186,36 +186,6 @@ export const projects: Project[] = [
     points: ['Published prices', 'Pages for services, work and contact', 'Set up for local search'],
   },
   {
-    slug: 'sun-coast-sciences', name: 'Sun Coast Sciences', url: 'https://suncoastsciences.com', group: 'store',
-    kind: 'Skincare and supplements', stack: ['Shopify', 'Liquid'],
-    desc: 'Custom Shopify theme for Sun Coast Sciences, a skincare and supplement brand. Frontend development by Karan Oberoi.',
-    body: [
-      'I built the frontend for Sun Coast Sciences on a custom Shopify theme shaped around the brand.',
-      'That covers the home, about and contact pages, plus the collection and product pages where people compare bundles and subscriptions.',
-    ],
-    points: ['Custom Shopify theme', 'Bundle and subscription options on product pages', 'Responsive from phone to desktop'],
-  },
-  {
-    slug: 'del-mar-laboratories', name: 'Del Mar Laboratories', url: 'https://delmarlaboratories.com', group: 'store',
-    kind: 'Beauty and wellness', stack: ['Shopify', 'Liquid'],
-    desc: 'Custom Shopify theme for Del Mar Laboratories, a beauty and wellness brand in San Diego. Frontend development by Karan Oberoi.',
-    body: [
-      'Del Mar Laboratories sells beauty supplements and serums. I built the storefront as a custom Shopify theme with a light, coastal feel.',
-      'Product pages bring together reviews, bundle pricing and subscriptions without crowding the buy button.',
-    ],
-    points: ['Custom Shopify theme', 'Bundle pricing and subscriptions', 'Home, about, support and store pages'],
-  },
-  {
-    slug: 'radiant-me', name: 'Radiant Me', url: 'https://radiant.me', group: 'store',
-    kind: 'Fitness and wellness', stack: ['Shopify', 'Liquid'],
-    desc: 'Shopify store for Radiant Me, selling physical and digital wellness products from trainer Marina Santos. Frontend development by Karan Oberoi.',
-    body: [
-      'Radiant Me sells supplements and digital programs side by side. The store is bright and personal, led by its founder, Marina.',
-      'Sale prices and active promotions update across the store on their own, so nothing needs editing by hand when an offer starts or ends.',
-    ],
-    points: ['Physical and digital products in one store', 'Promotions that update automatically', 'Journal with topic filters'],
-  },
-  {
     slug: 'karanobephotography', name: 'KaranObe Photography', url: 'https://photography.karanobe.com', group: 'business',
     kind: 'Wedding photography', stack: ['Astro', 'Tailwind CSS'], code: 'https://github.com/karanobe/karanobephotography',
     desc: 'Portfolio and pricing site for KaranObe Photography, a California wedding photography business. Built with Astro by Karan Oberoi.',
