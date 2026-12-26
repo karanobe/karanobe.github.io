@@ -148,6 +148,16 @@ export const projects: Project[] = [
     points: ['Products and cart from the Shopify Storefront API', 'Interactive parts load on their own', 'Source code on GitHub'],
   },
   {
+    slug: 'tania-madahar', name: 'Tania Madahar', url: 'https://taniamadahar.vercel.app', group: 'business',
+    kind: 'Indian bridal wear', stack: ['Astro'],
+    desc: 'Website for Tania Madahar, a custom Indian bridal and party wear studio in California, built around color. Designed and built with Astro by Karan Oberoi.',
+    body: [
+      'Brides often start with a color, so this site does too. Pick a fabric swatch and the whole opening screen changes with it: the outfit, the background and the name of the shade.',
+      'The gallery is sorted the same way, from rani pink to ivory. Services and lead times are set out plainly, and every page leads to the consultation form. The studio is no longer taking orders, so the site stays up as a portfolio piece.',
+    ],
+    points: ['Fabric swatches that recolor the opening screen', 'Bridal gallery arranged by color', 'Lead times and common questions answered up front'],
+  },
+  {
     slug: 'fresh-eats', name: 'Fresh Eats', url: 'https://fresheats.karanobe.com', group: 'product',
     kind: 'Meal delivery', stack: ['Astro', 'Tailwind CSS'],
     desc: 'Fresh Eats is a meal delivery website with fixed and build-your-own menus, built with Astro and Tailwind CSS by Karan Oberoi.',
