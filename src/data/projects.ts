@@ -190,7 +190,7 @@ export const projects: Project[] = [
     points: ['Category filters that respond instantly', 'Slide-out cart', 'Optimized images at every size'],
   },
   {
-    slug: 'karan-oberoi-web-design', name: 'Karan Oberoi Web Design', url: 'https://webdesign.karanobe.com', group: 'business', stop: 3455,
+    slug: 'karan-oberoi-web-design', name: 'Karan Oberoi Web Design', url: 'https://webdesign.karanobe.com', group: 'business',
     kind: 'Web design for wedding businesses', stack: ['Astro'], code: 'https://github.com/karanobe/karanobewebdesign',
     desc: 'My web design studio site for wedding planners, photographers, venues and bridal studios in Orange County, CA. Designed and built by Karan Oberoi.',
     body: [
