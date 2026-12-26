@@ -51,7 +51,7 @@ async function capture(p) {
     if (p.hero) await sharp(top).resize(2400).webp({ quality: 78 }).toFile(join(dir, 'home-2400.webp'));
     await walk(d.page);
     const full = await d.page.evaluate(() => document.documentElement.scrollHeight);
-    const h = Math.min(full, 5200);
+    const h = Math.min(full, p.stop ?? 5200);
     const long = await d.page.screenshot({ fullPage: true, clip: { x: 0, y: 0, width: 1440, height: h } });
     await sharp(long, { limitInputPixels: false }).resize(1400).webp({ quality: 72 }).toFile(join(dir, 'long.webp'));
     await d.ctx.close();

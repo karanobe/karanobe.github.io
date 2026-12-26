@@ -50,7 +50,7 @@ export const resume = {
         'Design and build fast marketing sites for small businesses in Astro, deployed on AWS, Vercel, and Netlify, owning each project from scoping to launch.',
         'Raised Google PageSpeed score from 41 to 100 on a client rebuild (coachnatetntfitness.com).',
         'Built a library of 13+ reusable industry site templates (fitness, restaurant, legal) with an Airtable-backed CMS so clients can edit their own content.',
-        'Delivered Shopify and WooCommerce builds with Stripe, PayPal, Meta, and Google Maps integrations. Recent work: trainwithdanww.com, sprigandivy.com, prathaadesignstudio.vercel.app. Portfolio: karanobe.com.',
+        'Delivered Shopify and WooCommerce builds with Stripe, PayPal, Meta, and Google Maps integrations. Recent work: trainwithdanww.com, sprigandivy.com, prathaadesignstudio.com. Portfolio: karanobe.com.',
       ],
     },
     {
@@ -71,6 +71,6 @@ export const linked: Record<string, string> = {
   'coachnatetntfitness.com': 'https://www.coachnatetntfitness.com',
   'trainwithdanww.com': 'https://trainwithdanww.com',
   'sprigandivy.com': 'https://sprigandivy.com',
-  'prathaadesignstudio.vercel.app': 'https://prathaadesignstudio.vercel.app',
+  'prathaadesignstudio.com': 'https://www.prathaadesignstudio.com',
   'karanobe.com': 'https://karanobe.com',
 };

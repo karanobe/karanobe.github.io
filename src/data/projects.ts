@@ -17,6 +17,8 @@ export interface Project {
   hero?: boolean;
   /** CSS selector left out of the screenshots. */
   hide?: string;
+  /** Where the tall screenshot ends, in pixels, if the page has an awkward stretch further down. */
+  stop?: number;
   /** More screens, shown side by side under the tour: a page, and the element to center on. */
   screens?: { url: string; around: string; alt: string }[];
   /** Search description, under 160 characters. */
@@ -118,14 +120,14 @@ export const projects: Project[] = [
     points: ['Bold type over full-width photography', 'Clear walk-through of how coaching works', 'One call to action from top to bottom'],
   },
   {
-    slug: 'prathaa-design-studio', name: 'Prathaa Design Studio', url: 'https://prathaadesignstudio.vercel.app', group: 'business',
-    kind: 'Indian bridal and party wear', stack: ['Astro'],
-    desc: 'Website for Prathaa Design Studio, an Indian bridal and party wear boutique in Corona, CA. Designed and built with Astro by Karan Oberoi.',
+    slug: 'prathaa-design-studio', name: 'Prathaa Design Studio', url: 'https://www.prathaadesignstudio.com', group: 'business', stop: 4380,
+    kind: 'Indian wedding wear', stack: ['Astro'],
+    desc: 'Website for Prathaa Design Studio, an Indian wedding wear studio in Corona, CA with pop-up shops in four cities. Designed and built by Karan Oberoi.',
     body: [
-      'Prathaa is a boutique in Corona, California for bridal lehengas, sarees, sherwanis and party wear. Visits are by appointment, so the site works as the shop window.',
-      'A lookbook with a full-screen viewer shows the embroidery up close, and the appointment form asks about the occasion and date so the studio can prepare.',
+      'Prathaa sells Indian wedding wear from a studio in Corona, California, and at pop-up shops in Phoenix, Las Vegas and the Bay Area. The site starts where the clothes do, with the fabric: pick a cloth and the opening screen drapes itself in it.',
+      'From there it explains things couples rarely get told, like how an outfit is made and which fabric suits which event. Each city has its own page, and the inquiry form asks for the date, place and colors, so the studio can prepare for a visit.',
     ],
-    points: ['Lookbook with a keyboard-friendly image viewer', 'Appointment form built around the event', 'Structured data for local search'],
+    points: ['Cloth picker that changes the opening screen', 'Fabric guide and a palette for each wedding event', 'A page for every pop-up city, built for local search'],
   },
   {
     slug: 'jillaw', name: 'Jawandha Injury Law', url: 'https://jillaw.com', group: 'business',
@@ -148,9 +150,9 @@ export const projects: Project[] = [
     points: ['Products and cart from the Shopify Storefront API', 'Interactive parts load on their own', 'Source code on GitHub'],
   },
   {
-    slug: 'tania-madahar', name: 'Tania Madahar', url: 'https://taniamadahar.vercel.app', group: 'business',
+    slug: 'tania-oberoi', name: 'Tania Oberoi', url: 'https://taniaoberoi.vercel.app', group: 'business',
     kind: 'Indian bridal wear', stack: ['Astro'],
-    desc: 'Website for Tania Madahar, a custom Indian bridal and party wear studio in California, built around color. Designed and built with Astro by Karan Oberoi.',
+    desc: 'Website for Tania Oberoi, a custom Indian bridal and party wear studio in California, built around color. Designed and built with Astro by Karan Oberoi.',
     body: [
       'Brides often start with a color, so this site does too. Pick a fabric swatch and the whole opening screen changes with it: the outfit, the background and the name of the shade.',
       'The gallery is sorted the same way, from rani pink to ivory. Services and lead times are set out plainly, and every page leads to the consultation form. The studio is no longer taking orders, so the site stays up as a portfolio piece.',
@@ -199,13 +201,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'karanobephotography', name: 'KaranObe Photography', url: 'https://photography.karanobe.com', group: 'business',
-    kind: 'Wedding photography', stack: ['Astro', 'Tailwind CSS'], code: 'https://github.com/karanobe/karanobephotography',
-    desc: 'Portfolio and pricing site for KaranObe Photography, a California wedding photography business. Built with Astro by Karan Oberoi.',
+    kind: 'Wedding photography concept', stack: ['HTML', 'CSS', 'JavaScript'], code: 'https://github.com/karanobe/karanobephotography',
+    desc: 'KaranObe Photography is a website concept for an imaginary wedding photographer, following one day of light. Designed and built by Karan Oberoi.',
     body: [
-      'The site for my own photography business, covering weddings, elopements and engagements in California.',
-      'Galleries come first, followed by simple pricing and a short form that asks for the event date.',
+      'This is a concept site for a wedding photographer who doesn’t exist. Photographers talk about light, so the home page is a single day: drag the sun across the opening scene and it moves from dawn to noon to golden hour to night.',
+      'One part is useful to anyone. Pick a date and a place, and the golden hour calculator works out when the light will be good. The photographs are stock from Pexels, with every photographer credited.',
     ],
-    points: ['Photo galleries', 'Pricing for each type of session', 'Smooth page transitions'],
+    points: ['Opening scene you relight by dragging the sun', 'Golden hour calculator that runs in the browser', 'Written by hand, with no framework or trackers'],
   },
   {
     slug: 'kosskollective', name: 'KossKollective', url: 'https://playlab.karanobe.com', group: 'product',
