@@ -120,7 +120,7 @@ export const projects: Project[] = [
     points: ['Bold type over full-width photography', 'Clear walk-through of how coaching works', 'One call to action from top to bottom'],
   },
   {
-    slug: 'prathaa-design-studio', name: 'Prathaa Design Studio', url: 'https://www.prathaadesignstudio.com', group: 'business', stop: 4380,
+    slug: 'prathaa-design-studio', name: 'Prathaa Design Studio', url: 'https://prathaadesignstudio.com', group: 'business', stop: 4380,
     kind: 'Indian wedding wear', stack: ['Astro'],
     desc: 'Website for Prathaa Design Studio, an Indian wedding wear studio in Corona, CA with pop-up shops in four cities. Designed and built by Karan Oberoi.',
     body: [
@@ -190,14 +190,14 @@ export const projects: Project[] = [
     points: ['Category filters that respond instantly', 'Slide-out cart', 'Optimized images at every size'],
   },
   {
-    slug: 'karan-oberoi-web-design', name: 'Karan Oberoi Web Design', url: 'https://webdesign.karanobe.com', group: 'business',
-    kind: 'Web design studio', stack: ['Astro'], code: 'https://github.com/karanobe/karanobewebdesign',
-    desc: 'Karan Oberoi Web Design is the studio site for small businesses in Orange County that need a fast website and local search setup.',
+    slug: 'karan-oberoi-web-design', name: 'Karan Oberoi Web Design', url: 'https://webdesign.karanobe.com', group: 'business', stop: 3455,
+    kind: 'Web design for wedding businesses', stack: ['Astro'], code: 'https://github.com/karanobe/karanobewebdesign',
+    desc: 'My web design studio site for wedding planners, photographers, venues and bridal studios in Orange County, CA. Designed and built by Karan Oberoi.',
     body: [
-      'My own studio site, for local businesses in Orange County that need a website without a long agency project.',
-      'It lays out services, prices and process up front, so an owner knows what they are getting into before we talk.',
+      'My own studio site, for wedding planners, photographers, venues and bridal studios. It opens like an invitation: an envelope with recent projects tucked inside.',
+      'Each kind of business gets its own page, because planners and venues are booked in different ways. Prices, timeline and process are all published, so an owner knows what they are getting into before we talk.',
     ],
-    points: ['Published prices', 'Pages for services, work and contact', 'Set up for local search'],
+    points: ['Envelope opening made from real project screens', 'A page for each kind of wedding business', 'Published prices and a two-week timeline'],
   },
   {
     slug: 'karanobephotography', name: 'KaranObe Photography', url: 'https://photography.karanobe.com', group: 'business',

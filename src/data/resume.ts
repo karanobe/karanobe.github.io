@@ -71,6 +71,6 @@ export const linked: Record<string, string> = {
   'coachnatetntfitness.com': 'https://www.coachnatetntfitness.com',
   'trainwithdanww.com': 'https://trainwithdanww.com',
   'sprigandivy.com': 'https://sprigandivy.com',
-  'prathaadesignstudio.com': 'https://www.prathaadesignstudio.com',
+  'prathaadesignstudio.com': 'https://prathaadesignstudio.com',
   'karanobe.com': 'https://karanobe.com',
 };
