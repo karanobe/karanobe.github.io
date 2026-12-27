@@ -55,7 +55,7 @@ const analytics = `window.dataLayer=window.dataLayer||[];function gtag(){dataLay
     <main id="main"><slot /></main>
     <footer class="foot">
       <div class="wrap">
-        <p>© {new Date().getFullYear()} {site.name}. Made in {site.city}, California.</p>
+        <p>© {new Date().getFullYear()} {site.name}. {site.city}, California.</p>
         <p class="social"><a href="/resume/">Resume</a><a href={site.github} rel="me">GitHub</a><a href={site.linkedin} rel="me">LinkedIn</a><a href={site.instagram} rel="me">Instagram</a><a href={`mailto:${site.email}`}>Email</a></p>
       </div>
     </footer>

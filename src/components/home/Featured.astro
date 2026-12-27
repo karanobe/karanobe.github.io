@@ -8,7 +8,7 @@ import Phone from '../Phone.astro';
 import Soon from '../Soon.astro';
 ---
 <section class="feats" id="work" aria-labelledby="work-h">
-  <h2 id="work-h" class="big wrap rv">Selected work.</h2>
+  <h2 id="work-h" class="big wrap rv">Selected work</h2>
   {projects.filter((p) => p.feature).map((p, i) => (
     <article class="feat" data-scene="feat" style={`--bg:${p.feature!.bg};--fg:${p.feature!.fg};z-index:${i + 1}`}>
       <div class="pin">

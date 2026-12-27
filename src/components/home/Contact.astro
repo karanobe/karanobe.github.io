@@ -5,8 +5,8 @@ const mail = `mailto:${site.email}`;
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <div class="rv">
-      <h2 id="contact-h" class="big">Have something<br>in mind?</h2>
-      <p class="lede">Tell me what you’re making and when you need it. Or email <a href={mail}>{site.email}</a>.</p>
+      <h2 id="contact-h" class="big">Get in touch</h2>
+      <p class="lede">Tell me about your project, or email me at <a href={mail}>{site.email}</a>.</p>
     </div>
     <form class="rv" action={site.form.action} method="POST" data-botpoison-public-key={site.form.botpoison}>
       <input type="hidden" name="_redirect" value={`${site.url}/thank-you/`}>

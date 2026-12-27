@@ -5,7 +5,7 @@ export const site = {
   role: 'Frontend Developer',
   title: 'Karan Oberoi | Frontend Developer in Orange County, CA',
   description:
-    'Karan Oberoi is a frontend developer in Orange County, California, building fast websites and online stores with Astro, React, Next.js and Shopify.',
+    'Frontend developer in Orange County, California. I build websites and online stores with Astro, React, Next.js and Shopify.',
   email: 'contact@karanobe.com',
   city: 'Placentia',
   region: 'CA',
