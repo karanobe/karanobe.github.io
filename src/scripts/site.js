@@ -9,7 +9,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
 const scenes = {
   // One site fills the hero, then pulls back until every site is on the wall.
   wall(el) {
-    const [intro] = $$('.intro', el), [count] = $$('.count', el), tiles = $$('.tile', el), center = tiles[0];
+    const [intro] = $$('.intro', el), tiles = $$('.tile', el), center = tiles[0];
     return (p, vh, vw) => {
       const phone = vw <= 700, w = vw * (phone ? 0.58 : 0.3), cw = vw * (phone ? 1.12 : 1), gap = phone ? 12 : 20, h = w * 0.625;
       const rise = smooth(clamp(p / 0.3)), pull = smooth(clamp((p - 0.36) / 0.5));
@@ -28,7 +28,6 @@ const scenes = {
       intro.style.opacity = 1 - clamp(p / 0.14);
       intro.style.transform = `translate3d(0,${-p * vh * 0.9}px,0)`;
       intro.style.visibility = p > 0.16 ? 'hidden' : 'visible';
-      count.style.opacity = clamp((p - 0.84) / 0.1);
     };
   },
   // The browser scrolls its own page while the panel is pinned, then settles back as the next one covers it.

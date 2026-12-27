@@ -25,7 +25,6 @@ export interface Project {
   desc: string;
   /** Paragraphs on the project page. */
   body: string[];
-  points: string[];
 }
 
 export const groups = {
@@ -50,7 +49,6 @@ export const projects: Project[] = [
       'Fêteio is software for wedding and event planners. The timeline, vendors, shot list and checklist are all on one link that everyone can open.',
       'I built the marketing site. Contracts and invoices each have their own page.',
     ],
-    points: ['App screens built in HTML and CSS', 'Sections for planners and couples', 'Pricing with a free trial'],
   },
   {
     soon: true,
@@ -62,7 +60,6 @@ export const projects: Project[] = [
       'Told Beautifully sells custom art prints for births, weddings, trips, pets and love notes.',
       'Type in a name and a date and the print updates as you go. It fills in the weekday, moon phase, birthstone and flower for you.',
     ],
-    points: ['Live print editor', 'Proof on screen before checkout', 'Six print designs'],
   },
   {
     slug: 'sugarloom-cookies', name: 'Sugarloom Cookies', url: 'https://sugarloom-cookies.vercel.app', group: 'business',
@@ -73,7 +70,6 @@ export const projects: Project[] = [
       'Sugarloom isn’t a real bakery. I made it up to show what a small food business could have for a website.',
       'Pick an occasion and the cookies change color. You can call, text or send an order from anywhere on the page.',
     ],
-    points: ['Occasion picker', 'Order request form', 'Menu and hours'],
   },
   {
     slug: 'built-by-nate', name: 'BuiltByNate', url: 'https://www.coachnatetntfitness.com', group: 'business',
@@ -82,9 +78,8 @@ export const projects: Project[] = [
     desc: 'Website for Nate Castillo, a personal trainer in Orange, CA who works with adults over 35. Built with Astro by Karan Oberoi.',
     body: [
       'Nate trains men and women over 35 in Orange, California. The first session is free, so the site leads with that.',
-      'It covers what happens in the session and what training costs after. Nate can also see which ads his clients come from.',
+      'It covers what happens in the session and what training costs after. Nate can also see which ads his clients come from. The rebuild took his Google PageSpeed score from 41 to 100.',
     ],
-    points: ['PageSpeed score went from 41 to 100', 'Tracking on calls, texts and forms', 'Local SEO'],
   },
   {
     slug: 'sprig-and-ivy', name: 'Sprig & Ivy', url: 'https://sprigandivy.com', group: 'business',
@@ -95,7 +90,6 @@ export const projects: Project[] = [
       'Sprig & Ivy plans weddings, birthdays and baby showers in Orange County.',
       'Couples can compare three wedding packages, read reviews and ask about a date.',
     ],
-    points: ['A page for each package', 'Wedding gallery and FAQs', 'Moved from plain HTML to Astro'],
   },
   {
     soon: true,
@@ -106,7 +100,6 @@ export const projects: Project[] = [
       'The Audacity Times sells personalized newspaper prints, so I made the whole store look like a newspaper. It even has classifieds and a note from the editor.',
       'Pick a headline, add a photo and a date, and you’ll see the front page before you buy.',
     ],
-    points: ['Live preview', 'Custom cart and checkout', 'Printed and shipped to order'],
   },
   {
     slug: 'train-with-dan', name: 'Train With Dan', url: 'https://trainwithdanww.com', group: 'business',
@@ -116,7 +109,6 @@ export const projects: Project[] = [
       'Dan coaches men over 35 in Orange, California. A lot of them are dads who work long hours.',
       'He’s direct, so the site is too. It explains how coaching works and offers a free strategy call.',
     ],
-    points: ['Large type and gym photos', 'Training, nutrition and programming', 'One call to action'],
   },
   {
     slug: 'prathaa-design-studio', name: 'Prathaa Design Studio', url: 'https://prathaadesignstudio.com', group: 'business', stop: 4200,
@@ -126,7 +118,6 @@ export const projects: Project[] = [
       'Prathaa sells lehengas, sarees and sherwanis from a studio in Corona, California. They also hold pop-ups in Phoenix, Las Vegas and the Bay Area.',
       'Pick a color on the home page and the photo and background change with it.',
     ],
-    points: ['Fabric guide', 'What to wear to each wedding event', 'A page for each city'],
   },
   {
     slug: 'jillaw', name: 'Jawandha Injury Law', url: 'https://jillaw.com', group: 'business',
@@ -136,7 +127,6 @@ export const projects: Project[] = [
       'Jawandha Injury Law is a personal injury firm in San Ramon, California.',
       'People looking for an injury lawyer are already stressed, so I kept the site simple. The phone number and free consultation are easy to find.',
     ],
-    points: ['A section for each practice area', 'Attorney profile', 'Blog'],
   },
   {
     slug: 'astro-shopify', name: 'AstroShopify', url: 'https://store.karanobe.com', group: 'store',
@@ -146,7 +136,6 @@ export const projects: Project[] = [
       'This is an open-source headless Shopify storefront. Astro builds the pages and Svelte runs the cart and product options.',
       'Product pages load very little JavaScript.',
     ],
-    points: ['Shopify Storefront API', 'Cart drawer', 'Code on GitHub'],
   },
   {
     slug: 'tania-oberoi', name: 'Tania Oberoi', url: 'https://taniaoberoi.vercel.app', group: 'business',
@@ -156,7 +145,6 @@ export const projects: Project[] = [
       'Brides often start with a color. Pick a fabric swatch and the whole opening screen changes to match.',
       'The studio isn’t taking orders anymore, but the site is still up as a portfolio piece.',
     ],
-    points: ['Gallery sorted by color', 'Services and lead times', 'Consultation form'],
   },
   {
     slug: 'fresh-eats', name: 'Fresh Eats', url: 'https://fresheats.karanobe.com', group: 'product',
@@ -166,7 +154,6 @@ export const projects: Project[] = [
       'Fresh Eats is a site for a weekly meal delivery service. You can pick a set menu or build your own.',
       'I went with a dark background so the food stands out.',
     ],
-    points: ['Set chef menus', 'Build-your-own menu', 'How it works in three steps'],
   },
   {
     slug: '40-min-method', name: '40-Min Method', url: 'https://dailyshred.vercel.app', group: 'product',
@@ -176,7 +163,6 @@ export const projects: Project[] = [
       '40-Min Method sells training programs with 40-minute workouts. You choose one based on your equipment and schedule.',
       'If you’re not sure which to get, there’s a short quiz.',
     ],
-    points: ['Plan quiz', 'Nine plans, three equipment levels', 'Sign-in for programs you’ve bought'],
   },
   {
     slug: 'apex-prints', name: 'Apex Prints', url: 'https://apexprints.vercel.app', group: 'store',
@@ -186,7 +172,6 @@ export const projects: Project[] = [
       'Apex Prints sells made-to-order wall art. The prints cover sports, film, music and sneakers.',
       'I kept the layout simple and made the artwork big.',
     ],
-    points: ['Category filters', 'Slide-out cart', 'Images sized for each screen'],
   },
   {
     slug: 'karan-oberoi-web-design', name: 'Karan Oberoi Web Design', url: 'https://webdesign.karanobe.com', group: 'business',
@@ -196,7 +181,6 @@ export const projects: Project[] = [
       'This is my web design business. I build one-day websites for wedding planners, photographers, venues and bridal studios.',
       'The home page opens with an envelope full of recent projects.',
     ],
-    points: ['A page for each type of business', 'Pricing and process', 'Project pages'],
   },
   {
     slug: 'karanobephotography', name: 'KaranObe Photography', url: 'https://photography.karanobe.com', group: 'business',
@@ -206,7 +190,6 @@ export const projects: Project[] = [
       'This one’s a concept. The photographer is made up and the photos are from Pexels.',
       'Drag the sun across the home page and the light goes from dawn to night. There’s also a golden hour calculator for any date and place.',
     ],
-    points: ['Draggable sun', 'Golden hour calculator', 'No frameworks or trackers'],
   },
   {
     slug: 'kosskollective', name: 'KossKollective', url: 'https://playlab.karanobe.com', group: 'product',
@@ -215,6 +198,5 @@ export const projects: Project[] = [
     body: [
       'KossKollective is a set of 16 free browser games for kids. There are no ads, accounts or tracking.',
     ],
-    points: ['Plays in the browser', 'No personal data collected', 'Open source'],
   },
 ];

@@ -30,8 +30,6 @@ const { long, extra = [], extraH } = shotsOf(p);
     <div class="wrap story">
       <div class="rv">{p.body.map((text) => <p>{text}</p>)}</div>
       <aside class="rv">
-        <h2>Details</h2>
-        <ul>{p.points.map((text) => <li>{text}</li>)}</ul>
         <h2>Built with</h2>
         <p>{p.stack.join(', ')}</p>
       </aside>
