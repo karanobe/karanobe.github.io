@@ -94,9 +94,9 @@ export const projects: Project[] = [
     desc: 'Website for Sprig & Ivy, a wedding and event planner in Orange County, CA. Designed and rebuilt in Astro by Karan Oberoi.',
     body: [
       'Sprig & Ivy plans weddings, showers, birthdays and everything around them. Their site has two jobs: set the mood, then make the next step obvious.',
-      'Soft photography and quiet type open the page. Three planning packages follow, from day-of coordination to full planning, so couples can work out what fits before they get in touch.',
+      'Quiet type and a gallery of real weddings set the scene. Three planning packages follow, from day-of coordination to full planning, each with its own page, so couples can work out what fits. Then they check their date.',
     ],
-    points: ['Planning packages that are easy to compare', 'Questions couples ask, answered up front', 'Rebuilt from plain HTML to Astro'],
+    points: ['A page for each planning package and for events', 'Questions couples ask, answered up front', 'Rebuilt from plain HTML to Astro'],
   },
   {
     soon: true,
