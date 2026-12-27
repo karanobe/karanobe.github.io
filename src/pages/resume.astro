@@ -5,7 +5,7 @@ import { resume as r } from '../data/resume';
 import { site } from '../data/site';
 import { resumeSchema } from '../lib/schema';
 const plain = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
-const description = `${site.name}’s resume. Growth engineering lead and senior frontend engineer in Orange County, CA. Shopify, Astro, React and AWS.`;
+const description = `${site.name}’s resume. Growth engineering lead and senior frontend engineer in Orange, CA. Shopify, Astro, React and AWS.`;
 ---
 <Base path="/resume/" title={`Resume | ${site.name}, Senior Frontend Engineer`} description={description} schema={resumeSchema()}>
   <article class="cv wrap">

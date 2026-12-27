@@ -7,6 +7,7 @@ const mail = `mailto:${site.email}`;
     <div class="rv">
       <h2 id="contact-h" class="big">Get in touch</h2>
       <p class="lede">Tell me about your project, or email me at <a href={mail}>{site.email}</a>.</p>
+      <p class="near">I’m in {site.city}, {site.region}, and work with businesses in {site.nearby.join(', ')} and the rest of Orange County.</p>
     </div>
     <form class="rv" action={site.form.action} method="POST" data-botpoison-public-key={site.form.botpoison}>
       <input type="hidden" name="_redirect" value={`${site.url}/thank-you/`}>
