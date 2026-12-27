@@ -3,12 +3,14 @@ export const site = {
   url: 'https://karanobe.com',
   name: 'Karan Oberoi',
   role: 'Frontend Developer',
-  title: 'Karan Oberoi | Frontend Developer in Orange County, CA',
+  title: 'Karan Oberoi | Frontend Developer in Orange, CA',
   description:
-    'Frontend developer in Orange County, California. I build websites and online stores with Astro, React, Next.js and Shopify.',
+    'Frontend developer and web designer in Orange, CA. Websites and Shopify stores for businesses in Anaheim, Santa Ana, Tustin, Irvine and all of Orange County.',
   email: 'contact@karanobe.com',
-  city: 'Placentia',
+  city: 'Orange',
   region: 'CA',
+  // Cities around Orange, for the contact section and structured data.
+  nearby: ['Anaheim', 'Santa Ana', 'Tustin', 'Villa Park', 'Garden Grove', 'Fullerton', 'Placentia', 'Yorba Linda', 'Irvine'],
   github: 'https://github.com/karanobe',
   linkedin: 'https://www.linkedin.com/in/karanobe/',
   instagram: 'https://www.instagram.com/karanobewebdesign/',

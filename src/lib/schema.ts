@@ -13,6 +13,14 @@ const person = {
   sameAs: [site.github, site.linkedin, site.instagram, site.webdesign],
   ...(site.headshot ? { image: abs(site.headshot) } : {}),
 };
+const service = {
+  '@type': 'Service', '@id': `${site.url}/#service`, name: 'Website design and development', serviceType: 'Web design', url: home, provider: { '@id': person['@id'] },
+  areaServed: [
+    ...[site.city, ...site.nearby].map((name) => ({ '@type': 'City', name: `${name}, ${site.region}` })),
+    { '@type': 'AdministrativeArea', name: 'Orange County, California' },
+    { '@type': 'Country', name: 'United States' },
+  ],
+};
 const website = { '@type': 'WebSite', '@id': `${site.url}/#website`, url: home, name: site.name, inLanguage: 'en-US', publisher: { '@id': person['@id'] } };
 
 export const resumeSchema = () => ({
@@ -28,6 +36,7 @@ export const homeSchema = () => ({
   '@context': 'https://schema.org',
   '@graph': [
     person,
+    service,
     website,
     { '@type': 'ProfilePage', '@id': `${site.url}/#page`, url: home, name: site.title, description: site.description, isPartOf: { '@id': website['@id'] }, mainEntity: { '@id': person['@id'] } },
     { '@type': 'ItemList', name: 'Projects by Karan Oberoi', numberOfItems: projects.length, itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(pathOf(p)), name: p.name })) },

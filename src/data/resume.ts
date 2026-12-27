@@ -5,7 +5,7 @@ export const resume = {
   updated: '2026-12-27',
   headline: 'Growth Engineering Lead and Senior Frontend Engineer',
   focus: 'E-Commerce, Shopify, Astro, React',
-  location: 'Placentia, CA (Remote)',
+  location: 'Orange, CA (Remote)',
   // Public page, so the phone number is left off. Add it here to show it on the page and the PDF.
   phone: null as string | null,
   summary:
