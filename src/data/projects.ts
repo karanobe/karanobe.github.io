@@ -156,12 +156,13 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: '40-min-method', name: '40-Min Method', url: 'https://dailyshred.vercel.app', group: 'product',
-    kind: 'Training programs', stack: ['Astro'],
-    desc: '40-Min Method sells strength programs based on your equipment and schedule. Built with Astro by Karan Oberoi.',
+    slug: '40-min-method', name: 'The Method', url: 'https://dailyshred.vercel.app', group: 'product', hide: '.story-blocks',
+    kind: 'Workout plans', stack: ['Astro', 'Three.js'],
+    desc: 'The Method has nine 40-minute workout plans for home or the gym, with 3D exercise demos. Built with Astro and Three.js by Karan Oberoi.',
     body: [
-      '40-Min Method sells training programs with 40-minute workouts. You choose one based on your equipment and schedule.',
-      'If you’re not sure which to get, there’s a short quiz.',
+      'The Method has nine workout plans. Each session is about 40 minutes, and you choose by your equipment and how many days a week you can train.',
+      'There are 119 exercises in 3D. You can turn the model, slow it down and see which muscles should be working. On the home page, it trains through a real session as you scroll.',
+      'If you’re not sure which plan to pick, there’s a short quiz.',
     ],
   },
   {

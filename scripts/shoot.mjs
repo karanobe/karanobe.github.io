@@ -49,6 +49,8 @@ async function capture(p) {
     const inner = await d.page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('body *')].filter((e) => e.clientWidth > innerWidth * 0.95 && /auto|scroll/.test(getComputedStyle(e).overflowY)).map((e) => e.scrollHeight)));
     if (inner > 1000) await d.page.setViewportSize({ width: 1440, height: Math.min(inner, 5200) });
     if (p.hero) await sharp(top).resize(2400).webp({ quality: 78 }).toFile(join(dir, 'home-2400.webp'));
+    // Scroll-driven reveals never play in a full-page capture, so run them on the clock instead.
+    await d.page.addStyleTag({ content: '*{animation-timeline:auto!important}' });
     await walk(d.page);
     const full = await d.page.evaluate(() => document.documentElement.scrollHeight);
     const h = Math.min(full, p.stop ?? 5200);
